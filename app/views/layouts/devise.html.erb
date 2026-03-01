@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Air" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Noto Sans JP', sans-serif;
+        background: #f5f5f5;
+        color: #333;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .login-container {
+        max-width: 400px;
+        width: 100%;
+        padding: 40px 30px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      }
+      .login-title {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        color: #1976d2;
+        margin-bottom: 30px;
+      }
+      .field {
+        margin-bottom: 20px;
+      }
+      .field label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 6px;
+        color: #555;
+      }
+      .field input[type="email"],
+      .field input[type="text"],
+      .field input[type="password"] {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 16px;
+        font-family: inherit;
+        transition: border-color 0.2s;
+      }
+      .field input:focus {
+        outline: none;
+        border-color: #1976d2;
+        box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.1);
+      }
+      .field-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .field-checkbox label {
+        font-size: 14px;
+        color: #666;
+        cursor: pointer;
+      }
+      .btn-login {
+        width: 100%;
+        padding: 14px;
+        background: #1976d2;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn-login:hover {
+        background: #1565c0;
+      }
+      .alert {
+        padding: 12px 16px;
+        border-radius: 4px;
+        font-size: 14px;
+        margin-top: 16px;
+      }
+      .alert-danger {
+        background: #ffebee;
+        color: #c62828;
+        border: 1px solid #ef9a9a;
+      }
+      .alert-notice {
+        background: #e8f5e9;
+        color: #2e7d32;
+        border: 1px solid #a5d6a7;
+      }
+      .links {
+        margin-top: 20px;
+        text-align: center;
+      }
+      .links a {
+        color: #1976d2;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .links a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <h1 class="login-title">Air</h1>
+      <% if notice.present? %>
+        <p class="alert alert-notice"><%= notice %></p>
+      <% end %>
+      <%= yield %>
+    </div>
+  </body>
+</html>

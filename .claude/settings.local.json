@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep:*)",
+      "Bash(tail:*)",
+      "Bash(grep Ignoring:*)",
+      "Bash(gem uninstall:*)",
+      "Bash(gem pristine:*)",
+      "Bash(bundle exec:*)"
+    ]
+  }
+}

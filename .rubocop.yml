@@ -1,0 +1,20 @@
+plugins:
+  - rubocop-performance
+  - rubocop-rails
+  - rubocop-rspec
+
+inherit_gem:
+  rubocop-shopify: rubocop.yml
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.3
+  SuggestExtensions: false
+  Exclude:
+    - "vendor/**/*"
+    - "db/schema.rb"
+    - "bin/**/*"
+    - "node_modules/**/*"
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
